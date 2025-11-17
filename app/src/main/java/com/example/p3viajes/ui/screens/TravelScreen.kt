@@ -64,9 +64,8 @@ fun TravelScreen(
     val user = SessionManager.getUser(context) ?: ""
     val navBackStackEntry by navController.currentBackStackEntryAsState()
 
-    // 🔁 Recargar cada vez que se vuelve a esta pantalla
     LaunchedEffect(navBackStackEntry) {
-        vm.fetchTravels()
+        vm.fetchTravels()// repetir
         delay(1000)
         println("✅ Viajes cargados: ${vm.travelList.value.size}")
         Toast.makeText(context, "Viajes cargados: ${vm.travelList.value.size}", Toast.LENGTH_SHORT).show()
@@ -118,7 +117,7 @@ fun TravelScreen(
                                         "ver lugares del viaje",
                                         Toast.LENGTH_SHORT
                                     ).show()
-                                    // 👇 Navega a los lugares del viaje
+
                                     navController.navigate("${NavScreens.PLACE.name}/${viaje.id}/${viaje.name}")
                                 }
                         ) {
@@ -165,10 +164,9 @@ fun TravelScreen(
 //                                color = Color.White.copy(alpha = 0.6f) // 60% opaco, 40% transparente
                             )
 
-                            // Espacio entre el título y el país
+
                             Spacer(modifier = Modifier.height(4.dp))
 
-                            // País alineado al final (abajo)
                             Text(
                                 text = viaje.country,
                                 style = MaterialTheme.typography.bodyMedium,

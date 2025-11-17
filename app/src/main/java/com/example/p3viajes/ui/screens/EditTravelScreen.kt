@@ -41,6 +41,7 @@ import com.example.p3viajes.ui.viewmodels.TravelViewModel
 import kotlinx.coroutines.delay
 
 
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditTravelScreen(
@@ -48,30 +49,29 @@ fun EditTravelScreen(
     travelId: Int,
     vm: TravelViewModel = viewModel()
 ) {
-    /*val context = LocalContext.current
-    val travel by vm.selectedTravel.collectAsState()
+    val context = LocalContext.current
+//    val travel by vm.selectedTravel.collectAsState()
     var isLoading by remember { mutableStateOf(true) }
 
-    // Estados editables
+
     var name by remember { mutableStateOf("") }
     var country by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
 
-    // 🔁 Cargar datos del viaje
-    LaunchedEffect(travelId) {
-        vm.fetchTravelById(travelId)
-        delay(500) // pequeño delay para que la API responda
-    }
 
-    // 🧩 Cuando se recibe el viaje, actualizar los campos
-    LaunchedEffect(travel) {
-        travel?.let {
-            name = it.name
-            country = it.country
-            username = it.username
-            isLoading = false
-        }
-    }
+//    LaunchedEffect(travelId) {
+//        vm.fetchTravelById(travelId)
+//        delay(500)
+//    }
+
+//    LaunchedEffect(travel) {
+//        travel?.let {
+//            name = it.name
+//            country = it.country
+//            username = it.username
+//            isLoading = false
+//        }
+//    }
 
     Scaffold(
         topBar = {
@@ -132,21 +132,19 @@ fun EditTravelScreen(
                     Button(
                         onClick = {
                             if (name.isNotBlank() && country.isNotBlank()) {
-                                val updated = travel!!.copy(
-                                    name = name,
-                                    country = country
-                                )
-                                vm.updateTravel(travelId, updated)
-                                package com.example.p3viajes.ui.screens
-
-                                // 🕓 Esperar antes de volver
-                                LaunchedEffect(Unit) {
-                                    delay(400)
-                                    navController.previousBackStackEntry
-                                        ?.savedStateHandle
-                                        ?.set("update_success", true)
-                                    navController.popBackStack()
-                                }
+//                                val updated = travel!!.copy(
+//                                    name = name,
+//                                    country = country
+//                                )
+//                                vm.updateTravel(travelId, updated)
+//
+//                                LaunchedEffect(Unit) {
+//                                    delay(400)
+//                                    navController.previousBackStackEntry
+//                                        ?.savedStateHandle
+//                                        ?.set("update_success", true)
+//                                    navController.popBackStack()
+//                                }
                             } else {
                                 Toast.makeText(context, "Completa los campos requeridos", Toast.LENGTH_SHORT).show()
                             }
@@ -163,7 +161,7 @@ fun EditTravelScreen(
                 }
             }
         }
-    }*/
+    }
 }
 
 

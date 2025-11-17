@@ -67,7 +67,6 @@ fun PlaceScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val savedStateHandle = navController.currentBackStackEntry?.savedStateHandle
 
-    // 🔁 Cargar lugares al entrar
     LaunchedEffect(tripId) {
         vm.fetchPlaces(tripId)
         delay(1000)
@@ -138,6 +137,7 @@ fun PlaceScreen(
                                 .fillMaxWidth()
                                 .padding(vertical = 6.dp)
                                 .border(1.dp, Color.Gray)
+                                .clip(RoundedCornerShape(8.dp))
                                 .padding(8.dp)
                                 .clickable {
                                     navController.navigate("${NavScreens.LUGAR_DETAIL.name}/${lugar.id}")
@@ -145,7 +145,7 @@ fun PlaceScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             AsyncImage(
-                                model = lugar.imageUrl ?: "", // ✅ usa el string directamente
+                                model = lugar.imageUrl ?: "",
                                 contentDescription = lugar.name,
                                 contentScale = ContentScale.Crop,
                                 error = painterResource(R.drawable.t),

@@ -112,11 +112,3 @@ fun NavigationApp() {
         }
     }
 }
-
-//@Preview(showBackground = true)
-//@Composable
-//fun GreetingPreview() {
-//    P3ViajesTheme {
-//        Greeting("Android")
-//    }
-//}

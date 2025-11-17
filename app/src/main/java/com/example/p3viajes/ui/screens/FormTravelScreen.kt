@@ -125,8 +125,6 @@ fun FormTravelScreen(
                     )
 
                     Toast.makeText(context, "Viaje creado correctamente", Toast.LENGTH_SHORT).show()
-
-                    // Volver atrás y actualizar lista
                     navController.popBackStack()
                 },
                 modifier = Modifier.fillMaxWidth(),

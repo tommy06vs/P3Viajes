@@ -25,7 +25,7 @@ fun SplashScreen(
         modifier = Modifier.fillMaxSize()
     )
     LaunchedEffect(Unit) {
-        delay(1000)  // the delay of 5 seconds
+        delay(1000)
         navController.navigate(NavScreens.LOGIN.name) {
             popUpTo(NavScreens.SPLASH.name) { inclusive = true }
         }

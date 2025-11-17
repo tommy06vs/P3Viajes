@@ -119,7 +119,6 @@ fun DetailPlaceScreen(
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState())
             ) {
-                // 🖼 Imagen
                 AsyncImage(
                     model = imageUrl.ifEmpty { place.imageUrl },
                     error = painterResource(R.drawable.t),
@@ -134,7 +133,6 @@ fun DetailPlaceScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 if (isEditMode) {
-                    // ✏ Campos editables
                     OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Nombre") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text("Ciudad") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text("Descripción") }, modifier = Modifier.fillMaxWidth())
@@ -173,7 +171,6 @@ fun DetailPlaceScreen(
                         }
                     }
                 } else {
-                    // 👁 Vista solo lectura
                     Text("Ciudad: ${place.city}", style = MaterialTheme.typography.titleMedium)
                     Spacer(modifier = Modifier.height(8.dp))
 //                    Text("País: ${place.country ?: "No hay datos"}", style = MaterialTheme.typography.bodyMedium)

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -29,6 +30,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -54,9 +58,9 @@ fun MyTravelScreen(
     val context = LocalContext.current
     val viajes by vm.travelList.collectAsState()
     val user = SessionManager.getUser(context) ?: ""
+    var showDeleteDialog by remember { mutableStateOf(false) }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
 
-    // 🔁 Recargar lista filtrada al volver a la pantalla
     LaunchedEffect(navBackStackEntry) {
         vm.fetchUserTravels(user)
         delay(1000)
@@ -116,18 +120,85 @@ fun MyTravelScreen(
                                 )
                                 .padding(12.dp)
                                 .clickable {
-                                    // 👇 Navega a los lugares del viaje
                                     navController.navigate("${NavScreens.PLACE.name}/${viaje.id}/${viaje.name}")
                                 }
                         ) {
-                            Text(
-                                text = viaje.username,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White.copy(alpha = 0.5f)
-                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+
+                                Text(
+                                    text = viaje.username,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White.copy(alpha = 0.5f),
+                                    modifier = Modifier.weight(1f)
+                                )
+
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+
+                                    Text(
+                                        text = "X",
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.Red.copy(alpha = 0.8f),
+                                        modifier = Modifier.clickable {
+                                            Toast.makeText(context, "Eliminar", Toast.LENGTH_SHORT).show()
+                                            showDeleteDialog = true
+                                        }
+                                    )
+
+                                    Text(
+                                        text = "+",
+                                        fontSize = 17.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.Green.copy(alpha = 0.8f),
+                                        modifier = Modifier.clickable {
+                                            Toast.makeText(context, "Editar", Toast.LENGTH_SHORT).show()
+                                        }
+                                    )
+                                }
+                                
+                            }
+                            if (showDeleteDialog) {
+                                AlertDialog(
+                                    onDismissRequest = { showDeleteDialog = false },
+                                    title = { Text("Confirmar eliminación") },
+                                    text = {
+                                        Text("¿Estás seguro de borrar el viaje \"${viaje.name}\"?")
+                                    },
+                                    confirmButton = {
+                                        Text(
+                                            "Aceptar",
+                                            modifier = Modifier
+                                                .padding(8.dp)
+                                                .clickable {
+                                                    vm.deleteViaje(viaje.id!!)
+                                                    showDeleteDialog = false
+                                                    Toast.makeText(context, "Viaje eliminado", Toast.LENGTH_SHORT).show()
+                                                }
+                                        )
+                                    },
+                                    dismissButton = {
+                                        Text(
+                                            "Cancelar",
+                                            modifier = Modifier
+                                                .padding(8.dp)
+                                                .clickable {
+                                                    showDeleteDialog = false
+                                                }
+                                        )
+                                    }
+                                )
+                            }
+                            
                             Spacer(modifier = Modifier.height(0.dp))
-                            // Nombre del viaje (grande y en negrilla)
                             Text(
                                 text = viaje.name,
                                 fontSize = 25.sp,
@@ -144,7 +215,7 @@ fun MyTravelScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .wrapContentWidth(Alignment.End), // alinea el texto a la derecha
+                                    .wrapContentWidth(Alignment.End),
                                 textAlign = TextAlign.End
                             )
                         }
